@@ -8,9 +8,9 @@ public class RandomPlacer : MonoBehaviour
     public GameObject Box100;
     public Transform Boxes;
 
-    public int count10 = 7;
-    public int count50 = 5;
-    public int count100 = 3;
+    public int count10 = 3;
+    public int count50 = 2;
+    public int count100 = 1;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -27,7 +27,7 @@ public class RandomPlacer : MonoBehaviour
 
     void Place()
     {
-        for (int i = 0; i<= count10; i++)
+        for (int i = 0; i< count10; i++)
         {
             float rndX = Random.Range(10,991);
             float rndZ = Random.Range(10,991);
@@ -40,7 +40,7 @@ public class RandomPlacer : MonoBehaviour
             }
                 
         }
-        for (int i = 0; i<= count50; i++)
+        for (int i = 0; i< count50; i++)
         {
             float rndX = Random.Range(10,991);
             float rndZ = Random.Range(10,991);
@@ -53,7 +53,7 @@ public class RandomPlacer : MonoBehaviour
             }
                 
         }
-         for (int i = 0; i<= count100; i++)
+         for (int i = 0; i< count100; i++)
         {
             float rndX = Random.Range(10,991);
             float rndZ = Random.Range(10,991);

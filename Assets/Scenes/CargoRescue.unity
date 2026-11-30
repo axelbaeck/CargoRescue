@@ -466,7 +466,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 442520, guid: 979fc5f838d46744aa26f426a3934492, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 57
+      value: 61
       objectReference: {fileID: 0}
     - target: {fileID: 442520, guid: 979fc5f838d46744aa26f426a3934492, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1569,10 +1569,10 @@ MonoBehaviour:
   Box10: {fileID: 7878451342459346349, guid: 44bf8d455c7580b4f85ecbd5533c2aa7, type: 3}
   Box50: {fileID: 1092681034090542449, guid: 1f4e96c83408c234084e6908383be10f, type: 3}
   Box100: {fileID: 4878958486024780558, guid: e2b2cb045ab7b384a9cff5498b538674, type: 3}
-  Boxes: {fileID: 0}
-  count10: 7
-  count50: 5
-  count100: 3
+  Boxes: {fileID: 1817027380}
+  count10: 3
+  count50: 2
+  count100: 1
 --- !u!1 &1779512402 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2535364719802085936, guid: 00aca43c5efb0aa4a9365752724e0e4e, type: 3}
@@ -1590,7 +1590,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0706e254971582044ba0139fd923291c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  Boxes: {fileID: 809120300}
+  Boxes: {fileID: 1817027380}
 --- !u!1001 &1789289865
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1680,13 +1680,45 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 453084650579209855, guid: 035bf1ba97d19214580cfe6f5a29fdc3, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5126527961139664765, guid: 035bf1ba97d19214580cfe6f5a29fdc3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 772182748}
   m_SourcePrefab: {fileID: 100100000, guid: 035bf1ba97d19214580cfe6f5a29fdc3, type: 3}
+--- !u!1 &1817027379
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1817027380}
+  m_Layer: 0
+  m_Name: Boxes
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1817027380
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1817027379}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 817.61536, y: 51.59999, z: 145.04103}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1904863873 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 184200, guid: 979fc5f838d46744aa26f426a3934492, type: 3}
@@ -1907,9 +1939,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 80f37d6e5d985394594acc40e8870649, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  amplitude: 1
-  frequency: 0.35
-  wavelenght: 35
+  amplitude: 0.75
+  frequency: 0.2
+  wavelenght: 40
+  trackedVertex: 525
 --- !u!1 &2006934229
 GameObject:
   m_ObjectHideFlags: 0
@@ -2258,3 +2291,4 @@ SceneRoots:
   - {fileID: 1789289865}
   - {fileID: 4808231097634976207}
   - {fileID: 587965556}
+  - {fileID: 1817027380}

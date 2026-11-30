@@ -9,6 +9,11 @@ public class Waves : MonoBehaviour
     public float frequency = .35f;
     public float wavelenght = 30f;
     const float pi= (float) Math.PI;
+    private float aMax;
+    private float aMin;
+    private float frequencyval;
+    private float waveval;
+    public int trackedVertex = 525;
 
     Mesh mesh;
     Vector3[] original;
@@ -33,5 +38,15 @@ public class Waves : MonoBehaviour
         }
         mesh.vertices = v;
         mesh.RecalculateNormals();
+    }
+
+    void validation(Vector3[] v)
+    {
+        float y = v[trackedVertex].y;
+        aMin = MathF.Min(aMin, y);
+        aMax = MathF.Max(aMax, y);
+
+        
+
     }
 }
