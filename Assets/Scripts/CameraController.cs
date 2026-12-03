@@ -1,3 +1,4 @@
+
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -10,7 +11,7 @@ public class CameraController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        transform.rotation = Quaternion.Euler(20, 90, 0);
     }
 
     // Update is called once per frame
@@ -25,7 +26,7 @@ public class CameraController : MonoBehaviour
             CameraDistance -= 1;
         }
         Vector3 DronePosition = DroneController.CurrentPosition;
-        Vector3 CameraPosition = new Vector3(DronePosition.x, DronePosition.y + CameraDistance * math.sin(CameraAngle * Mathf.Deg2Rad) - Offset, DronePosition.z - CameraDistance * math.cos(CameraAngle * Mathf.Deg2Rad));
+        Vector3 CameraPosition = new Vector3(DronePosition.x - CameraDistance, DronePosition.y + CameraDistance * math.sin(CameraAngle * Mathf.Deg2Rad) - Offset, DronePosition.z);
 
         transform.position = CameraPosition;
     }

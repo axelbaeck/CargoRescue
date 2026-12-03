@@ -51,7 +51,7 @@ public class SpringControl : MonoBehaviour
         float DampingForce = RelativeVelocity * Damping;
 
         float TotalForce = Mathf.Max(0f, SpringForce + DampingForce);
-        Debug.Log(TotalForce + "N");
+        
         if (TotalForce > BreakForce)
         {
             IsBroken = true;

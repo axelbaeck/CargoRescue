@@ -23,19 +23,19 @@ public class DroneController : MonoBehaviour
 
         if (Keyboard.current.upArrowKey.isPressed)
         {
-            TargetRotation = Quaternion.Euler(20, 0, 0);
+            TargetRotation = Quaternion.Euler(0, 0, -20);
         }
         else if (Keyboard.current.downArrowKey.isPressed)
         {
-            TargetRotation = Quaternion.Euler(-20, 0, 0);
+            TargetRotation = Quaternion.Euler(0, 0, 20);
         }
         else if (Keyboard.current.leftArrowKey.isPressed)
         {
-            TargetRotation = Quaternion.Euler(0, 0, 20);
+            TargetRotation = Quaternion.Euler(20, 0, 0);
         }
         else if (Keyboard.current.rightArrowKey.isPressed)
         {
-            TargetRotation = Quaternion.Euler(0, 0, -20);
+            TargetRotation = Quaternion.Euler(-20, 0, 0);
         }
 
         Quaternion NewRotation = Quaternion.RotateTowards(
