@@ -56,8 +56,8 @@ public class RandomPlacer : MonoBehaviour
 
         for (int i = 0; i< count10; i++)
         {
-            float rndX = Random.Range(10,991);
-            float rndZ = Random.Range(10,991);
+            float rndX = Random.Range(5,195);
+            float rndZ = Random.Range(5,195);
             Vector3 rndPos = new Vector3(rndX, 1000, rndZ);
             if(Physics.Raycast(rndPos, Vector3.down, out RaycastHit hit))
             {
