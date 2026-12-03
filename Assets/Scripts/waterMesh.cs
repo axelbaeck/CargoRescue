@@ -56,6 +56,10 @@ public class WaterMesh : MonoBehaviour
         mesh.RecalculateNormals();
         mesh.RecalculateBounds();
         GetComponent<MeshFilter>().mesh = mesh;
+        
+        var col = GetComponent<MeshCollider>();
+        col.sharedMesh = null;
+        col.sharedMesh = mesh;
 
     }
 

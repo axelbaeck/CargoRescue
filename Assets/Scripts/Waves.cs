@@ -33,7 +33,7 @@ public class Waves : MonoBehaviour
 
         for (int i = 0; i < v.Length; i++)
         {
-            v[i].y = amplitude * Mathf.Sin(((2*pi)/wavelenght)*original[i].x-(2*pi*frequency*Time.time));
+            v[i].y = amplitude * Mathf.Sin(((2*pi)/wavelenght)*original[i].z-(2*pi*frequency*Time.time));
             
         }
         mesh.vertices = v;
