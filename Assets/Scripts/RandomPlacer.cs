@@ -27,6 +27,33 @@ public class RandomPlacer : MonoBehaviour
 
     void Place()
     {
+        /*float X = 820;
+        float Z = 136;
+        Vector3 Pos = new Vector3(X, 1000, Z);
+        if(Physics.Raycast(Pos, Vector3.down, out RaycastHit h))
+        {
+            GameObject SpawnedBox = Instantiate(Box10, h.point + Vector3.up*2f, Quaternion.identity, Boxes);
+            
+            SpawnedBox.AddComponent<BoxMagnetizer>();
+            SpawnedBox.AddComponent<BoxCollider>();
+
+            Debug.Log("Box10 placed");
+        }
+
+        X = 820;
+        Z = 139;
+        Pos = new Vector3(X, 1000, Z);
+        if(Physics.Raycast(Pos, Vector3.down, out RaycastHit H))
+        {
+            GameObject SpawnedBox = Instantiate(Box100, H.point + Vector3.up*2f, Quaternion.identity, Boxes);
+            
+            SpawnedBox.AddComponent<BoxMagnetizer>();
+            SpawnedBox.AddComponent<BoxCollider>();
+
+            Debug.Log("Box10 placed");
+        }
+        */
+
         for (int i = 0; i< count10; i++)
         {
             float rndX = Random.Range(10,991);
@@ -34,8 +61,11 @@ public class RandomPlacer : MonoBehaviour
             Vector3 rndPos = new Vector3(rndX, 1000, rndZ);
             if(Physics.Raycast(rndPos, Vector3.down, out RaycastHit hit))
             {
-              Instantiate(Box10, hit.point + Vector3.up*2f, Quaternion.identity, Boxes);
+                GameObject SpawnedBox = Instantiate(Box10, hit.point + Vector3.up*2f, Quaternion.identity, Boxes);
                
+                SpawnedBox.AddComponent<BoxMagnetizer>();
+                SpawnedBox.AddComponent<BoxCollider>();
+
                 Debug.Log("Box10 placed");
             }
                 
@@ -47,8 +77,11 @@ public class RandomPlacer : MonoBehaviour
             Vector3 rndPos = new Vector3(rndX, 1000, rndZ);
             if(Physics.Raycast(rndPos, Vector3.down, out RaycastHit hit))
             {
-              Instantiate(Box50, hit.point + Vector3.up*2f, Quaternion.identity, Boxes);
+                GameObject SpawnedBox = Instantiate(Box50, hit.point + Vector3.up*2f, Quaternion.identity, Boxes);
                 
+                SpawnedBox.AddComponent<BoxMagnetizer>();
+                SpawnedBox.AddComponent<BoxCollider>();
+
                 Debug.Log("Box50 placed");
             }
                 
@@ -60,7 +93,11 @@ public class RandomPlacer : MonoBehaviour
             Vector3 rndPos = new Vector3(rndX, 1000, rndZ);
             if(Physics.Raycast(rndPos, Vector3.down, out RaycastHit hit))
             {
-              Instantiate(Box100, hit.point + Vector3.up*2f, Quaternion.identity, Boxes);
+                GameObject SpawnedBox = Instantiate(Box100, hit.point + Vector3.up*2f, Quaternion.identity, Boxes);
+                
+                SpawnedBox.AddComponent<BoxMagnetizer>();
+                SpawnedBox.AddComponent<BoxCollider>();
+                
                 Debug.Log("Box100 placed");
             }
                 
