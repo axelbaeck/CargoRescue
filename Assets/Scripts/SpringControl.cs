@@ -6,7 +6,7 @@ public class SpringControl : MonoBehaviour
     Rigidbody upperRb;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public static float RestLength = 1f;
-    public static float K = 250f;
+    public static float K = 1000f;
     public static float Damping = 5f;
     public static float TotalForce;
     public static int BreakForce = 2000;

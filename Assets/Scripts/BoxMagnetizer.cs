@@ -71,7 +71,7 @@ public class BoxMagnetizer : MonoBehaviour
         }
         //Debug.Log((Direction.normalized * Scalar * (1 / Mathf.Pow(Distance, 3))).magnitude);
 
-        Vector3 Force = Direction.normalized * Scalar * (1 / Mathf.Pow(Distance, 3));
+        Vector3 Force = Direction.normalized * Scalar * (1 / Mathf.Pow(Distance, 2));
 
         rb.AddForce(Force);
         Mrb.AddForce(-Force);

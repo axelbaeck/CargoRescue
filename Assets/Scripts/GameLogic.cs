@@ -6,10 +6,13 @@ public class GameLogic : MonoBehaviour
     public TMP_Text LoadText;
     public TMP_Text MagnetText;
     public TMP_Text ScoreText;
+    public TMP_Text TimeText;
     float Load = 0;
     int MaxLoad;
     int Boxes;
     int Collected;
+    float Seconds;
+    int Minutes;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -31,5 +34,11 @@ public class GameLogic : MonoBehaviour
         Collected = TargetArea.Collected;
 
         ScoreText.text = $"Boxes Delivered:\n{Collected}/{Boxes}";
+
+        Seconds = TargetArea.TimeElapsed;
+
+        Minutes = Mathf.FloorToInt(Seconds / 60);
+        Seconds = Mathf.FloorToInt(Seconds % 60);
+        TimeText.text = $"Time: {Minutes:00}:{Seconds:00}";
     }
 }
