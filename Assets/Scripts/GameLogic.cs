@@ -22,7 +22,7 @@ public class GameLogic : MonoBehaviour
     {
         Load = SpringControl.TotalForce;
 
-        LoadText.text = $"Max Load: {MaxLoad}N\nCurrent Load: {Load:F1}N";
+        LoadText.text = $"Max Load:\n{MaxLoad}N\n\nCurrent Load:\n{Load:F1}N";
 
         MagnetText.text = MagnetControl.IsActive
             ? "Magnet: ON"
