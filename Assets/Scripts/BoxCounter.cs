@@ -3,13 +3,18 @@ using UnityEngine;
 public class TargetArea : MonoBehaviour
 {
 
-    private int Collected = 0;
+    public static int Collected;
+    public static int BoxCounter;
     public Transform Boxes;
   
-
+    void Start()
+    {
+        Collected = 0;
+        BoxCounter = Boxes.childCount;
+    }
     void Update()
     {
-       if (Collected >= Boxes.childCount)
+       if (Collected >= BoxCounter)
         {
             Debug.Log("You Won");
         }

@@ -1,0 +1,35 @@
+using UnityEngine;
+using TMPro;
+
+public class GameLogic : MonoBehaviour
+{
+    public TMP_Text LoadText;
+    public TMP_Text MagnetText;
+    public TMP_Text ScoreText;
+    float Load = 0;
+    int MaxLoad;
+    int Boxes;
+    int Collected;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        MaxLoad = SpringControl.BreakForce;
+        Boxes = TargetArea.BoxCounter;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        Load = SpringControl.TotalForce;
+
+        LoadText.text = $"Max Load: {MaxLoad}N\nCurrent Load: {Load:F1}N";
+
+        MagnetText.text = MagnetControl.IsActive
+            ? "Magnet: ON"
+            : "Magnet: OFF";
+
+        Collected = TargetArea.Collected;
+
+        ScoreText.text = $"Boxes Delivered:\n{Collected}/{Boxes}";
+    }
+}

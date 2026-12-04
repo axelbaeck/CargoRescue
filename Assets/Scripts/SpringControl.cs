@@ -8,8 +8,8 @@ public class SpringControl : MonoBehaviour
     public static float RestLength = 1f;
     public static float K = 250f;
     public static float Damping = 5f;
-
-    float BreakForce = 2000f;
+    public static float TotalForce;
+    public static int BreakForce = 2000;
     bool IsBroken = false;
     public GameObject UpperV;
     void Start()
@@ -50,7 +50,7 @@ public class SpringControl : MonoBehaviour
 
         float DampingForce = RelativeVelocity * Damping;
 
-        float TotalForce = Mathf.Max(0f, SpringForce + DampingForce);
+        TotalForce = Mathf.Max(0f, SpringForce + DampingForce);
         
         if (TotalForce > BreakForce)
         {

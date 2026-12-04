@@ -11,9 +11,11 @@ public class RandomPlacer : MonoBehaviour
     public int count10 = 3;
     public int count50 = 2;
     public int count100 = 1;
+    public static int BoxAmount = 0;
+    public static int BoxesCollected = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         Place();
     }
@@ -62,7 +64,7 @@ public class RandomPlacer : MonoBehaviour
             if(Physics.Raycast(rndPos, Vector3.down, out RaycastHit hit))
             {
                 GameObject SpawnedBox = Instantiate(Box10, hit.point + Vector3.up*2f, Quaternion.identity, Boxes);
-               
+                BoxAmount++;
                 SpawnedBox.AddComponent<BoxMagnetizer>();
                 SpawnedBox.AddComponent<BoxCollider>();
 
@@ -78,7 +80,7 @@ public class RandomPlacer : MonoBehaviour
             if(Physics.Raycast(rndPos, Vector3.down, out RaycastHit hit))
             {
                 GameObject SpawnedBox = Instantiate(Box50, hit.point + Vector3.up*2f, Quaternion.identity, Boxes);
-                
+                BoxAmount++;
                 SpawnedBox.AddComponent<BoxMagnetizer>();
                 SpawnedBox.AddComponent<BoxCollider>();
 
@@ -94,7 +96,7 @@ public class RandomPlacer : MonoBehaviour
             if(Physics.Raycast(rndPos, Vector3.down, out RaycastHit hit))
             {
                 GameObject SpawnedBox = Instantiate(Box100, hit.point + Vector3.up*2f, Quaternion.identity, Boxes);
-                
+                BoxAmount++;
                 SpawnedBox.AddComponent<BoxMagnetizer>();
                 SpawnedBox.AddComponent<BoxCollider>();
                 
