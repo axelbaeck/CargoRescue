@@ -1,9 +1,11 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class TargetArea : MonoBehaviour
 {
     public static float TimeElapsed;
-    public static bool GameWon;
+    float ContinuousTime;
+    public static bool GameOver;
     public static int Collected;
     public static int BoxCounter;
     public Transform Boxes;
@@ -11,25 +13,40 @@ public class TargetArea : MonoBehaviour
     void Start()
     {
         TimeElapsed = 0;
-        GameWon = false;
+        ContinuousTime = 0;
+        GameOver = false;
 
         Collected = 0;
-        BoxCounter = Boxes.childCount;
     }
     void Update()
     {
-        if (!GameWon)
+        if (!GameOver)
         {
             TimeElapsed += Time.deltaTime;
-        
-            if (BoxCounter > 0 && Collected >= BoxCounter)
-            {
-                
-                GameWon = true;
-                Debug.Log($"You won the game in {TimeElapsed:F1} seconds.");
-            }
+            
         }
 
+        if (BoxCounter > 0 && Collected >= BoxCounter)
+        {
+            
+            GameOver = true;
+            if (ContinuousTime - TimeElapsed > 5)
+            {
+                SceneManager.LoadScene("MissionCompleted");
+            }
+            
+        }
+
+        if (SpringControl.IsBroken)
+        {
+            GameOver = true;
+            if (ContinuousTime - TimeElapsed > 5)
+            {
+                SceneManager.LoadScene("Game Over");
+            }
+            
+        }
+        ContinuousTime += Time.deltaTime;
     }
 
     void OnTriggerEnter(Collider other)

@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 public class DroneController : MonoBehaviour
 {
     float AscendForce = 5f;
+    float DecendForce = 3f;
     float Damping = 3f;
     float RotationSpeed = 90f;
 
@@ -61,7 +62,7 @@ public class DroneController : MonoBehaviour
             }
             else if (Keyboard.current.sKey.isPressed)
             {
-                Thrust -= AscendForce;
+                Thrust -= DecendForce;
             }
             else
             {

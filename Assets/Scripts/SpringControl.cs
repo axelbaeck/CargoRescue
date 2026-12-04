@@ -10,7 +10,7 @@ public class SpringControl : MonoBehaviour
     public static float Damping = 5f;
     public static float TotalForce;
     public static int BreakForce = 2000;
-    bool IsBroken = false;
+    public static bool IsBroken;
     public GameObject UpperV;
     void Start()
     {
@@ -18,6 +18,7 @@ public class SpringControl : MonoBehaviour
         upperRb = UpperV.GetComponent<Rigidbody>();
         
         rb.linearDamping = 1f;
+        IsBroken = false;
     }
 
     // Update is called once per frame
@@ -56,7 +57,7 @@ public class SpringControl : MonoBehaviour
         {
             IsBroken = true;
             GetComponent<LineRenderer>().enabled = false;
-            Debug.Log("Broken");
+        
             return;
         }
 
