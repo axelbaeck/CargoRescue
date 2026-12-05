@@ -14,12 +14,6 @@ public class SpringControl : MonoBehaviour
     public bool LinkBroken;
     public GameObject UpperV;
 
-    //Validation
-
-    public float MeasuredLength;
-    public float MeasuredStretch;
-    public float MeasuredForce;
-
     void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -38,10 +32,6 @@ public class SpringControl : MonoBehaviour
         Vector3 Direction = UpperV.gameObject.transform.position - transform.position;
 
         float Distance = Direction.magnitude;
-
-        MeasuredLength = Distance;
-        MeasuredStretch = Distance - RestLength;
-        MeasuredForce = Mathf.Max(0f, MeasuredStretch * K);
 
         if (Distance < 0.0001f) return;
 
