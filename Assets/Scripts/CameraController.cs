@@ -9,17 +9,21 @@ public class CameraController : MonoBehaviour
     float CameraAngle = 25f;
     float Offset = 3f;
     Quaternion DroneCameraRot = Quaternion.Euler(25, 90, 0);
-    Vector3 OvCameraPosition = new Vector3(100f, 300f, 100f);
+    Vector3 OvCameraPosition;
     Quaternion OvCameraRotation = Quaternion.Euler(90, 90, 0);
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         transform.rotation = DroneCameraRot;
+
     }
 
     // Update is called once per frame
     void Update()
     {
+        Vector3 DronePosition = DroneController.CurrentPosition;
+
+        OvCameraPosition =  new Vector3(DronePosition.x, 100f, DronePosition.z);
         if (Keyboard.current.zKey.isPressed)
         {
             transform.position = OvCameraPosition;
@@ -28,7 +32,6 @@ public class CameraController : MonoBehaviour
             return;
         }
         transform.rotation = DroneCameraRot;
-        Vector3 DronePosition = DroneController.CurrentPosition;
         Vector3 CameraPosition = new Vector3(DronePosition.x - CameraDistance, DronePosition.y + CameraDistance * math.sin(CameraAngle * Mathf.Deg2Rad) - Offset, DronePosition.z);
 
         transform.position = CameraPosition;
