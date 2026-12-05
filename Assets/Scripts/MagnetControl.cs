@@ -4,6 +4,7 @@ using UnityEngine;
 public class MagnetControl : MonoBehaviour
 {
     Quaternion DesiredRotation;
+    float MagnetRotationSpeed = 10f;
     public static bool HasCargo = false;
     public static bool IsActive;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -16,7 +17,10 @@ public class MagnetControl : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        transform.rotation = DesiredRotation;
+        if (transform.rotation != DesiredRotation)
+        {
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, DesiredRotation, MagnetRotationSpeed);
+        }
 
         if (Keyboard.current.spaceKey.wasReleasedThisFrame)
         {

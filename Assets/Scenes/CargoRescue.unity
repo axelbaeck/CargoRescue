@@ -1281,7 +1281,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8c2b1d0be0f8d045928d4aecf4496db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpringControl
+  TotalForce: 0
+  LinkBroken: 0
   UpperV: {fileID: 1084116624}
+  MeasuredLength: 0
+  MeasuredStretch: 0
+  MeasuredForce: 0
 --- !u!54 &988052672
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1701,7 +1706,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8c2b1d0be0f8d045928d4aecf4496db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpringControl
+  TotalForce: 0
+  LinkBroken: 0
   UpperV: {fileID: 2006934229}
+  MeasuredLength: 0
+  MeasuredStretch: 0
+  MeasuredForce: 0
 --- !u!54 &1084116626
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2318,6 +2328,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1258650496}
   - component: {fileID: 1258650497}
+  - component: {fileID: 1258650498}
   m_Layer: 0
   m_Name: Band
   m_TagString: Untagged
@@ -2358,6 +2369,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f627c19d98badf74eb5d4614c28d62a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::V0Controller
+--- !u!114 &1258650498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1258650495}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79af12b742536904281ae6726f6a1fb0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RopeValidation
+  Rope: {fileID: 1258650495}
+  Mass: 1
+  Gravity: 9.82
 --- !u!1 &1271346686
 GameObject:
   m_ObjectHideFlags: 0
@@ -2606,7 +2632,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 112
+  m_Constraints: 0
   m_CollisionDetection: 0
 --- !u!114 &1345595367
 MonoBehaviour:
@@ -2620,7 +2646,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8c2b1d0be0f8d045928d4aecf4496db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpringControl
+  TotalForce: 0
+  LinkBroken: 0
   UpperV: {fileID: 1388300410}
+  MeasuredLength: 0
+  MeasuredStretch: 0
+  MeasuredForce: 0
 --- !u!114 &1345595368
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2793,7 +2824,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8c2b1d0be0f8d045928d4aecf4496db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpringControl
+  TotalForce: 0
+  LinkBroken: 0
   UpperV: {fileID: 988052670}
+  MeasuredLength: 0
+  MeasuredStretch: 0
+  MeasuredForce: 0
 --- !u!54 &1388300412
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3087,6 +3123,7 @@ MonoBehaviour:
   MagnetText: {fileID: 1911471986}
   ScoreText: {fileID: 1089178917}
   TimeText: {fileID: 33390457}
+  UpperSpring: {fileID: 2006934230}
 --- !u!1001 &1551286667
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3661,7 +3698,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8c2b1d0be0f8d045928d4aecf4496db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpringControl
+  TotalForce: 0
+  LinkBroken: 0
   UpperV: {fileID: 263397409}
+  MeasuredLength: 0
+  MeasuredStretch: 0
+  MeasuredForce: 0
 --- !u!54 &2006934231
 Rigidbody:
   m_ObjectHideFlags: 0

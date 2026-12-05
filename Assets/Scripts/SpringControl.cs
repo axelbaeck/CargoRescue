@@ -8,10 +8,18 @@ public class SpringControl : MonoBehaviour
     public static float RestLength = 1f;
     public static float K = 1000f;
     public static float Damping = 5f;
-    public static float TotalForce;
+    public float TotalForce;
     public static int BreakForce = 2000;
     public static bool IsBroken;
+    public bool LinkBroken;
     public GameObject UpperV;
+
+    //Validation
+
+    public float MeasuredLength;
+    public float MeasuredStretch;
+    public float MeasuredForce;
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -19,16 +27,21 @@ public class SpringControl : MonoBehaviour
         
         rb.linearDamping = 1f;
         IsBroken = false;
+        LinkBroken = false;
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
-        if (IsBroken) return;
+        if (LinkBroken) return;
 
         Vector3 Direction = UpperV.gameObject.transform.position - transform.position;
 
         float Distance = Direction.magnitude;
+
+        MeasuredLength = Distance;
+        MeasuredStretch = Distance - RestLength;
+        MeasuredForce = Mathf.Max(0f, MeasuredStretch * K);
 
         if (Distance < 0.0001f) return;
 
@@ -56,6 +69,7 @@ public class SpringControl : MonoBehaviour
         if (TotalForce > BreakForce)
         {
             IsBroken = true;
+            LinkBroken = true;
             GetComponent<LineRenderer>().enabled = false;
         
             return;
@@ -65,7 +79,7 @@ public class SpringControl : MonoBehaviour
 
         if (upperRb != null)
         {
-            upperRb.AddForce(-Normal * SpringForce);
+            upperRb.AddForce(-Normal * TotalForce);
         }
     }
 }

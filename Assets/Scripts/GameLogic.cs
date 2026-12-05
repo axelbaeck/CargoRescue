@@ -7,6 +7,7 @@ public class GameLogic : MonoBehaviour
     public TMP_Text MagnetText;
     public TMP_Text ScoreText;
     public TMP_Text TimeText;
+    public SpringControl UpperSpring;
     float Load = 0;
     int MaxLoad;
     int Boxes;
@@ -23,7 +24,7 @@ public class GameLogic : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Load = SpringControl.TotalForce;
+        Load = UpperSpring.TotalForce;
 
         LoadText.text = $"Max Load:\n{MaxLoad}N\n\nCurrent Load:\n{Load:F1}N";
 
