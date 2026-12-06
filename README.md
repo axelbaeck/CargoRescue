@@ -28,3 +28,21 @@ By pressing B, the drone's current altitude, theoretical thrust and actual appli
 The drone can be tested at different tilt angles without pressing W or S to verify that the thrust increases appropriately and compensates for the reduced vertical thrust component.
 
 This validation may be validated by the project-validator by pressing B in the game when applying one of the arrowkeys.
+
+
+## Force and Breaking Limit Validation
+
+A separate validation script was implemented to verify the tension in the top link of the rope. The theoretical force is calculated using the equation:
+
+F = (nm + M)g
+
+- n: Number of vertices
+- m: Mass of a vertice
+- M: Total mass of the cargo attached
+- g: Gravitational constant
+
+The total mass of the attached crates is obtained dynamically from the list of attached boxes. By pressing N when the rope is in equilibrium, the theoretical and measured forces are printed to the Unity Console, allowing them to be compared with the force displayed on the screen.
+
+The breaking mechanism can be validated by increasing the tension in the rope and checking that individual links only break when their calculated force exceeds the specified breaking limit of 2000 N.
+
+This validation may be validated by the project-validator by pressing N in the game when the rope has reached equilibrium.
