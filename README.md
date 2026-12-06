@@ -46,3 +46,17 @@ The total mass of the attached crates is obtained dynamically from the list of a
 The breaking mechanism can be validated by increasing the tension in the rope and checking that individual links only break when their calculated force exceeds the specified breaking limit of 2000 N.
 
 This validation may be validated by the project-validator by pressing N in the game when the rope has reached equilibrium.
+
+
+## Wave Validation
+
+The waves are continiouslt validated trough a separate function, the waves are created using the formula
+
+A = 2pi/lambda* x - (2pi*ft).
+ 
+ - A: aplitude
+ - lambda : wavelenght
+ - f: frequency
+ - t: time
+
+ The Game validates the wave by locking on to a single vertice and tracking its position. Then recording the max and min values for the amplitude. The period *(1/f)* is validated by tracking when the vertice is passing trough y=0 (planes own cordinates) with a direction up, then tracking the time until it completes its next pass trough Y=0 with a direction up.
