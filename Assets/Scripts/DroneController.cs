@@ -5,8 +5,12 @@ using UnityEngine.InputSystem;
 public class DroneController : MonoBehaviour
 {
     float AscendForce = 5f;
+    float DecendForce = 3f;
     float Damping = 3f;
     float RotationSpeed = 90f;
+    public static float Tilt;
+
+    public static float ActualThrust;
 
     public static Vector3 CurrentPosition;
     Rigidbody rb;
@@ -48,7 +52,7 @@ public class DroneController : MonoBehaviour
 
         Vector3 Up = NewRotation * Vector3.up;
 
-        float Tilt = Vector3.Dot(Up, Vector3.up);
+        Tilt = Vector3.Dot(Up, Vector3.up);
         float Gravity = Physics.gravity.magnitude;
 
         if (Tilt > 0.1f)
@@ -61,12 +65,13 @@ public class DroneController : MonoBehaviour
             }
             else if (Keyboard.current.sKey.isPressed)
             {
-                Thrust -= AscendForce;
+                Thrust -= DecendForce;
             }
             else
             {
                 Thrust -= rb.linearVelocity.y * Damping;
             }
+            ActualThrust = Thrust;
 
             rb.AddForce(Up * Thrust);
         }

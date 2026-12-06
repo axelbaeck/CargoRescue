@@ -6,24 +6,28 @@ public class SpringControl : MonoBehaviour
     Rigidbody upperRb;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public static float RestLength = 1f;
-    public static float K = 250f;
+    public static float K = 1000f;
     public static float Damping = 5f;
-
-    float BreakForce = 2000f;
-    bool IsBroken = false;
+    public float TotalForce;
+    public static int BreakForce = 2000;
+    public static bool IsBroken;
+    public bool LinkBroken;
     public GameObject UpperV;
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         upperRb = UpperV.GetComponent<Rigidbody>();
         
         rb.linearDamping = 1f;
+        IsBroken = false;
+        LinkBroken = false;
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
-        if (IsBroken) return;
+        if (LinkBroken) return;
 
         Vector3 Direction = UpperV.gameObject.transform.position - transform.position;
 
@@ -50,13 +54,14 @@ public class SpringControl : MonoBehaviour
 
         float DampingForce = RelativeVelocity * Damping;
 
-        float TotalForce = Mathf.Max(0f, SpringForce + DampingForce);
+        TotalForce = Mathf.Max(0f, SpringForce + DampingForce);
         
         if (TotalForce > BreakForce)
         {
             IsBroken = true;
+            LinkBroken = true;
             GetComponent<LineRenderer>().enabled = false;
-            Debug.Log("Broken");
+        
             return;
         }
 
@@ -64,7 +69,7 @@ public class SpringControl : MonoBehaviour
 
         if (upperRb != null)
         {
-            upperRb.AddForce(-Normal * SpringForce);
+            upperRb.AddForce(-Normal * TotalForce);
         }
     }
 }
