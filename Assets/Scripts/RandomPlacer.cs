@@ -28,33 +28,6 @@ public class RandomPlacer : MonoBehaviour
 
     void Place()
     {
-        /*float X = 820;
-        float Z = 136;
-        Vector3 Pos = new Vector3(X, 1000, Z);
-        if(Physics.Raycast(Pos, Vector3.down, out RaycastHit h))
-        {
-            GameObject SpawnedBox = Instantiate(Box10, h.point + Vector3.up*2f, Quaternion.identity, Boxes);
-            
-            SpawnedBox.AddComponent<BoxMagnetizer>();
-            SpawnedBox.AddComponent<BoxCollider>();
-
-            Debug.Log("Box10 placed");
-        }
-
-        X = 820;
-        Z = 139;
-        Pos = new Vector3(X, 1000, Z);
-        if(Physics.Raycast(Pos, Vector3.down, out RaycastHit H))
-        {
-            GameObject SpawnedBox = Instantiate(Box100, H.point + Vector3.up*2f, Quaternion.identity, Boxes);
-            
-            SpawnedBox.AddComponent<BoxMagnetizer>();
-            SpawnedBox.AddComponent<BoxCollider>();
-
-            Debug.Log("Box10 placed");
-        }
-        */
-
         for (int i = 0; i< count10; i++)
         {
             float rndX = Random.Range(100,195);
