@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 
 public class Waves : MonoBehaviour
@@ -9,11 +10,17 @@ public class Waves : MonoBehaviour
     public float frequency = .35f;
     public float wavelenght = 30f;
     const float pi= (float) Math.PI;
+
+
+
+    // For Validation
+    public int trackedVertex = 525;
     private float aMax;
     private float aMin;
-    private float frequencyval;
-    private float waveval;
-    public int trackedVertex = 525;
+    bool hasPrev = false;
+    float prevY ;
+    float lastCross = float.NaN;
+    float tcross = float.NaN;
 
     Mesh mesh;
     Vector3[] original;
@@ -38,15 +45,33 @@ public class Waves : MonoBehaviour
         }
         mesh.vertices = v;
         mesh.RecalculateNormals();
+        validation(v);
     }
 
     void validation(Vector3[] v)
+{
+    float y = v[trackedVertex].y;
+    aMin = Mathf.Min(aMin, y);
+    aMax = Mathf.Max(aMax, y);
+
+    if (hasPrev && prevY < 0f && y >= 0f)
     {
-        float y = v[trackedVertex].y;
-        aMin = MathF.Min(aMin, y);
-        aMax = MathF.Max(aMax, y);
+        float tcross = Time.time;
 
-        
+        if (!float.IsNaN(lastCross))
+        {
+            float period = tcross - lastCross;
+            Debug.Log($"Amplitude: min = {aMin:F3}, max = {aMax:F3} (expected ±{amplitude:F3})\n" +
+                      $"Period: {period:F3} s, expected {1f / frequency:F3} s");
 
+            aMin = float.MaxValue;
+            aMax = float.MinValue;
+        }
+
+        lastCross = tcross;
     }
+
+    prevY = y;
+    hasPrev = true;
+}
 }
