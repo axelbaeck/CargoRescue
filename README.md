@@ -15,3 +15,16 @@ The measured distances agreed closely with the theoretical values. As expected, 
 These results demonstrate that the static behaviour of the rope agrees well with Hooke's law.
 
 This validation may be validated by the project-validator by pressing V in the game when the rope has reached equilibrium.
+
+
+## Drone Physics Validation
+
+A separate validation script was implemented to verify the physical behaviour of the drone. The theoretical thrust is calculated using the equation:
+
+F = mg / cos(θ)
+
+By pressing B, the drone's current altitude, theoretical thrust and actual applied thrust are printed to the Unity Console.
+
+The drone can be tested at different tilt angles without pressing W or S to verify that the thrust increases appropriately and compensates for the reduced vertical thrust component.
+
+This validation may be validated by the project-validator by pressing B in the game when applying one of the arrowkeys.
