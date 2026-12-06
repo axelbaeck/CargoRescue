@@ -62,7 +62,7 @@ public class Vortex : MonoBehaviour
 
         Vector3 Liftforce = Vector3.up * Lift;
 
-        if (r > 0.01f)
+        if (r > 0.001f)
             {
                 Vector3 round = new Vector3(-p.z, 0f, p.x) / r ;
                 Liftforce  += round * (Wind+WindIncrease * Mathf.Max(h,0f));
