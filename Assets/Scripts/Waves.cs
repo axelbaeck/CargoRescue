@@ -56,7 +56,7 @@ public class Waves : MonoBehaviour
 
     if (hasPrev && prevY < 0f && y >= 0f)
     {
-        float tcross = Time.time;
+        tcross = Time.time;
 
         if (!float.IsNaN(lastCross))
         {
