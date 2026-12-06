@@ -843,6 +843,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 193520, guid: 979fc5f838d46744aa26f426a3934492, type: 3}
       insertIndex: -1
       addedObject: {fileID: 627286622}
+    - targetCorrespondingSourceObject: {fileID: 193520, guid: 979fc5f838d46744aa26f426a3934492, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 627286625}
     - targetCorrespondingSourceObject: {fileID: 184200, guid: 979fc5f838d46744aa26f426a3934492, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1904863879}
@@ -878,6 +881,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e914acb38b094240a81ec4cc3e913f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DroneController
+--- !u!114 &627286625
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 627286617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e9365d2ae628334aa1a6ab37eb586b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DroneValidation
 --- !u!1 &772182742 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9005220659476430823, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
@@ -3780,6 +3795,7 @@ GameObject:
   - component: {fileID: 2006934230}
   - component: {fileID: 2006934237}
   - component: {fileID: 2006934236}
+  - component: {fileID: 2006934238}
   m_Layer: 0
   m_Name: V1
   m_TagString: Untagged
@@ -4047,6 +4063,19 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &2006934238
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2006934229}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fe0bf12e49e89049b2426b873370430, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForceValidation
+  TopSpring: {fileID: 2006934230}
 --- !u!4 &2090040991 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8762286023885395322, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
